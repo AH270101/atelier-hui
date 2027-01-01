@@ -1,0 +1,139 @@
+/* Atelier Hui. Colours, font and weights are set in this first block. */
+:root{
+  color-scheme:dark;
+  --ground:#20333f;   /* background */
+  --text:#d5a970;     /* all text, and the drawing */
+  --font:"Ibarra Real Nova","Chinese line",Cochin,Georgia,serif;
+  --weight:500;       /* text */
+  --weight-name:600;  /* names of people and projects */
+}
+@font-face{font-family:"Ibarra Real Nova";src:url(fonts/ibarra.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Chinese line";src:url(fonts/zh.woff2) format("woff2");font-display:swap;unicode-range:U+3002,U+4E2D,U+4EEC,U+6211,U+6587,U+8BB2} /* only the characters of the line on the contact page */
+
+/* One drawing, four frames. The drawing is 1095 x 987 units. Each page names the part it shows:
+   --fx --fy left and top of the frame, --fw --fh its size, all in units of the drawing.
+   --s is the size of one unit on the screen, so the frame always fits and the drawing runs on around it. */
+.sea{--s:min(100vw/var(--fw),100svh/var(--fh));position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.sea img{position:absolute;display:block;max-width:none;width:calc(1095*var(--s));height:auto}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ground)}
+body{--name:clamp(22px,2.7vw,52px);--read:clamp(16px,min(1.38vw,2.28svh),30px);--u:min(1vw,1.6svh);--pad:clamp(20px,4.4vw,88px);margin:0;position:relative;min-height:100svh;color:var(--text);
+  font:var(--weight) clamp(17px,.78vw + 10px,27px)/1.42 var(--font);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:hover,main a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+main a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+p,h1,h2,figure,ul{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ul{list-style:none}
+nav a{display:inline-block}
+[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+
+/* head of the inner pages */
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.35em 2em;padding:calc(var(--pad)*.86) var(--pad) 0}
+.name img{display:block;height:calc(.7*var(--name));width:auto}
+header nav{font-size:clamp(17px,1.6vw,31px);line-height:1;display:flex;gap:1.35em}
+header nav a{padding:.45em 0}
+header .name:hover{text-decoration:none}
+footer{display:flex;gap:1.4em;justify-content:flex-end;padding:0 var(--pad) calc(var(--pad)*.7);font-size:clamp(15px,1.05vw,20px)}
+footer a{padding:.35em 0}
+
+/* home */
+.home .sea{--fx:330;--fy:-44;--fw:820;--fh:512}
+.home .sea img{right:calc(55*var(--s));top:calc(44*var(--s))}
+.home main{padding:calc(4.8*var(--u)) var(--pad)}
+.home h1 img{display:block;height:max(20px,3.3*var(--u));width:auto}
+.home nav{font-size:max(19px,2.25*var(--u));line-height:1.7;margin-top:1.1em}
+.home nav a{display:table}
+.home main a{text-decoration:none}
+.home main a:hover{text-decoration:underline}
+.home footer{position:absolute;right:0;bottom:0;display:block;text-align:right}
+.home footer a{display:block;padding:.1em 0}
+
+@media (max-height:480px){.home footer{top:calc(4.2*var(--u));bottom:auto}}
+
+/* about: on a full screen all of it stands on one page, the text on top, names and portrait below */
+.about .sea{--fx:-385;--fy:225;--fw:800;--fh:500;position:fixed}
+.about .sea img{right:calc(-680*var(--s));top:calc(max(6.4vw + 6px,60px) - 285*var(--s))}
+.about main{width:44vw;padding:clamp(24px,11.4svh - 36px,110px) 0 calc(var(--pad) + 3.2em) var(--pad);font-size:var(--read);line-height:1.4}
+.about p{text-wrap:pretty}
+.about p~p{margin-top:.9em}
+.about section{margin-top:2em;font-weight:var(--weight-name)}
+.about section div+div{margin-top:.8em}
+.about section span{display:block;font-weight:var(--weight)}
+.about .founder{--h:min(35svh,24vw);position:absolute;left:calc(46.2vw - .454*var(--h));bottom:var(--pad);width:auto;height:var(--h)} /* the head stays right of the text, the arm of the octopus right of him */
+.about footer{position:absolute;left:0;bottom:calc(var(--pad) - .35em);padding:0 var(--pad)}
+
+/* work */
+.work .sea{--s:calc(100vw/738);height:calc(321*var(--s))} /* the arms come down between name and menu and end behind the first picture */
+.work .sea img{left:calc(-236*var(--s));top:min(-672*var(--s),52px - 697*var(--s))} /* the big bend stays above the menu */
+.work main{padding:min(30vw,54svh) var(--pad) clamp(48px,6vw,110px)}
+.work figure{display:grid;grid-template-columns:62vw minmax(0,1fr);gap:3vw;align-items:start}
+.work figure+figure{margin-top:5vw}
+.work figure img{display:block;width:100%;height:auto;max-height:86svh;object-fit:contain;object-position:100% 0} /* never higher than the window; narrow pictures stand next to their text */
+.work figcaption{font-weight:var(--weight-name);line-height:1.3;margin-top:-.32em}
+.work figcaption span{display:block;font-weight:var(--weight)}
+.work figcaption svg{display:block;height:1.1em;width:auto;margin-top:.75em} /* the colour card */
+
+/* contact */
+.contact .sea{--fx:738;--fy:444;--fw:462;--fh:289;top:max(2.7vw,36px)}
+.contact .sea img{left:calc(-738*var(--s));top:calc(-444*var(--s))}
+.contact main{margin-left:61vw;padding:clamp(40px,9svh,130px) var(--pad) 90px 0;font-size:var(--read)}
+.contact p+p{margin-top:.9em}
+.contact footer{position:absolute;right:0;bottom:0}
+
+/* legal */
+.legal main{max-width:44em;padding:clamp(48px,6.6vw,132px) var(--pad) 90px}
+.legal h1{font-size:1.7em;line-height:1.2;margin:0 0 .6em}
+.legal h1:not(:first-child){margin-top:1.8em}
+#impressum{scroll-margin-top:60vh}#privacy{scroll-margin-top:6vh} /* the link to Impressum opens at the top of the page */
+.legal p{text-wrap:pretty}
+.legal p+p{margin-top:.8em}
+
+/* upright screens: phones, and tablets held upright */
+@media (max-aspect-ratio:1/1){
+  header{padding-top:clamp(20px,4.4vw,48px)}
+  body{--name:clamp(22px,5.6vw,44px);font-size:clamp(17px,2.6vw,24px)}
+  header nav{font-size:clamp(17px,4.2vw,29px);width:100%;gap:1.2em}
+
+  .home .sea{--fx:375;--fy:-560;--fw:700;--fh:1213}
+  .home .sea img{right:calc(-20*var(--s));top:auto;bottom:calc(-334*var(--s))}
+  .home main{padding:6.4vw var(--pad)}
+  .home h1 img{height:clamp(18px,5.6vw,50px)}
+  .home nav{font-size:clamp(19px,5vw,41px);line-height:1.6;margin-top:.9em}
+  .home footer{position:static;display:flex;justify-content:flex-start;padding:0 var(--pad);font-size:clamp(16px,2.7vw,24px)}
+  .home main{padding-bottom:3vw}
+
+  .about .sea{position:relative;margin:22px calc(-1*var(--pad)) 36px;--s:calc(100vw/497);height:calc(650*var(--s))}
+  .about .sea img{right:auto;left:0;top:calc(-280*var(--s))}
+  .about main{width:auto;padding:34px var(--pad) 40px;font-size:clamp(18px,2.6vw,26px)}
+  .about footer{position:static;justify-content:flex-start;padding:0 var(--pad) calc(var(--pad)*.7)}
+  .about{padding-bottom:var(--pad)}
+  .about .founder{position:static;display:block;width:62vw;height:auto;margin:0 var(--pad) 0 auto}
+
+  .work .sea{position:relative;--s:calc((100vw - 2*var(--pad))/1095);height:calc(987*var(--s));margin:26px var(--pad) 0} /* the whole octopus */
+  .work .sea img{left:0;top:0}
+  .work main{padding-top:30px}
+  .work figure{grid-template-columns:minmax(0,1fr);gap:8px}
+  .work figure img{object-position:0 0}
+  .work figcaption{margin-top:0}
+  .work figure+figure{margin-top:34px}
+
+  .contact .sea{position:relative;top:0;margin:40px calc(-1*var(--pad)) 0;--s:calc(100vw/462);height:calc(490*var(--s))}
+  .contact .sea img{top:calc(-444*var(--s))}
+  .contact main{margin:0;padding:34px var(--pad) 0;font-size:clamp(18px,4.6vw,34px)}
+}
+/* low or small windows and phones held sideways: the portrait stands below the names */
+@media (max-height:620px) and (min-aspect-ratio:1/1),(max-width:980px) and (min-aspect-ratio:1/1){
+  .about{padding-bottom:var(--pad)}
+  .about main{padding-bottom:3vw}
+  .about .founder{position:static;display:block;width:25vw;height:auto;margin-left:var(--pad)}
+  .about footer{left:34vw;padding-left:0}
+}
+/* small windows and phones held sideways: two arms, the left one keeps clear of the name */
+@media (max-width:1000px) and (min-aspect-ratio:1/1){
+  .work .sea{--s:calc(100vw/355)}
+  .work .sea img{left:calc(max(103*var(--s),var(--pad) + 7.4*var(--name) + 14px) - 625*var(--s));top:calc(-790*var(--s))}
+  .work figure img{max-height:100svh}
+}
+@media (max-width:560px){.work figure{grid-template-columns:minmax(0,1fr);gap:8px}.work figure img{object-position:0 0}.work figcaption{margin-top:0}}
